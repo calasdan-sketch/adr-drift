@@ -1,37 +1,68 @@
-# ADR Drift
+<!-- Image URLs are absolute on purpose: GitHub resolves relative paths, PyPI does not. -->
+![adr-drift: keep your ADRs mechanically true.](https://raw.githubusercontent.com/calasdan-sketch/adr-drift/main/docs/brand/adr-drift-banner.png)
 
-Deterministic architecture tests for any language. ADRs rot the moment they
-merge — this keeps them mechanically true. Define layers and constraints once,
-then `adr-drift check` fails CI when code drifts from the decisions.
+**adr-drift turns your architecture decisions into tests: define layers and constraints once, and `adr-drift check` fails CI when the code drifts from them.**
+
+```bash
+pip install git+https://github.com/calasdan-sketch/adr-drift && adr-drift init
+```
+
+Needs Python 3.10 or newer. Standard library only. Not on PyPI yet; install from GitHub as above, or run `python3 -m adr_drift` from a checkout.
+
+Real output from a small throwaway repo with one rule (`forbid-import: handlers -> db.drivers`), after `adr-drift init`:
+
+```
+$ adr-drift check
+✗ 1 architecture violation(s):
+
+  src/handlers/api.py
+    src/handlers/api.py:1: imports src.db.drivers
+      rule: handlers must not import db.drivers (arch.yaml)
+(exit 1)
+```
+
+- **Language-agnostic.** Python is checked exactly with `ast`; JS/TS, Go, Rust, Java, Ruby and PHP use a heuristic import extractor (see [Languages: exact support](#languages-exact-support)).
+- **Rules live next to the decisions.** Write them in `arch.yaml` or in any ADR's `## Constraints` section. A rule that does not parse is an error, never silently dropped.
+- **Adoptable on a messy repo.** `baseline` grandfathers existing violations, and `drift --since REF` reports only what a change introduced.
+
+[![CI](https://github.com/calasdan-sketch/adr-drift/actions/workflows/ci.yml/badge.svg)](https://github.com/calasdan-sketch/adr-drift/actions/workflows/ci.yml)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue)
+
+---
 
 ## The problem
 
 > "The moment an ADR gets merged, it decays into a passive historical record
 > unless something mechanical forces it to stay alive."
 
-Developers — and now AI coding agents — merge boundary violations because
+Developers, and now AI coding agents, merge boundary violations because
 nothing checks decisions against code. ArchUnit is Java-only, deptrac is
 PHP-only. ADR Drift is language-agnostic, repo-local, and CI-friendly.
 
-## Install
+## Quickstart
 
 ```bash
 pip install git+https://github.com/calasdan-sketch/adr-drift   # provides `adr-drift`
-```
-
-Or run without installing: `python3 -m adr_drift` from the repo root.
-
-## Quick start
-
-```bash
 cd your-repo
-python3 -m adr_drift init      # scaffold arch.yaml + sample ADR from folder layout
+adr-drift init      # scaffold arch.yaml + sample ADR from folder layout
 # enable a rule in arch.yaml and/or add ## Constraints to your ADRs
-python3 -m adr_drift check     # verify; exit 1 on violations (CI-ready)
+adr-drift check     # verify; exit 1 on violations (CI-ready)
 # repo already has legacy violations? grandfather them, then enforce:
-python3 -m adr_drift baseline                    # record current violations
-python3 -m adr_drift check --baseline .adr-baseline.json
+adr-drift baseline                          # record current violations
+adr-drift check --baseline .adr-baseline.json
 ```
+
+Or run without installing: `python3 -m adr_drift` from the repo root (use it in place of `adr-drift` above).
+
+## Limits up front
+
+- A repo with no rules at all fails (exit 2): a green check that enforces nothing is worse than a red one. Use `--allow-empty` while adopting.
+- Only Python imports are exact. Every other language uses a heuristic extractor: path aliases, computed paths and macros are not seen (see [Limitations](#limitations)).
+- Rules are only as good as the constraints you write; `init` scaffolds layers and writes no rule for you.
+- `drift` needs a git repository with enough history.
+
+Docs: [LICENSE](./LICENSE), [issues](https://github.com/calasdan-sketch/adr-drift/issues).
 
 ## Commands
 
@@ -301,3 +332,7 @@ pull request compare against where the branch left the base:
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+Made by Calas Automations (CAL-us). Need help? Call Cara 431-244-9026.

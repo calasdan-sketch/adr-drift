@@ -592,7 +592,9 @@ def build_parser() -> argparse.ArgumentParser:
         prog="adr-drift",
         parents=[_location_options(after_subcommand=False)],
         description="Deterministic architecture tests: keep ADRs mechanically true.",
-        epilog="exit codes: 0 ok, 1 violations found, 2 configuration or "
+        epilog="new here? run `adr-drift init`, enable a rule in arch.yaml, "
+               "then `adr-drift check`. "
+               "exit codes: 0 ok, 1 violations found, 2 configuration or "
                "usage error (an unparsable rule, no rules at all, a git "
                "problem, --strict with warnings). Warnings and errors go "
                "to stderr; stdout carries only the report (with --format "
