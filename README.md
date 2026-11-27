@@ -37,8 +37,10 @@ $ adr-drift check
 > unless something mechanical forces it to stay alive."
 
 Developers, and now AI coding agents, merge boundary violations because
-nothing checks decisions against code. ArchUnit is Java-only, deptrac is
-PHP-only. ADR Drift is language-agnostic, repo-local, and CI-friendly.
+nothing checks decisions against code. ArchUnit is built for Java and deptrac
+for PHP (as of November 2026; ports and similar tools exist for other
+languages). ADR Drift covers several languages from one rule file, runs
+repo-local and is CI-friendly; only Python imports are checked exactly.
 
 ## Quickstart
 
