@@ -306,7 +306,7 @@ MADR4 = ("---\n"
          "# These are optional metadata elements. Feel free to remove any.\n"
          'status: "accepted"\n'
          "date: 2024-01-01\n"
-         "decision-makers: Dan\n"
+         "decision-makers: Alex\n"
          "---\n\n"
          "# Use MADR front matter\n\n"
          "## Context and Problem Statement\n\nWhy.\n")
