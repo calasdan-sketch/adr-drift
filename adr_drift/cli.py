@@ -27,7 +27,6 @@ from . import diag as diag_mod
 from . import engine as engine_mod
 from . import githelp
 from . import langs as langs_mod
-from . import rules as rules_mod
 from . import scanner as scanner_mod
 
 VERSION = __version__
@@ -196,8 +195,8 @@ def cmd_init(args) -> int:
         return 2
     layers = _infer_layers(root)
     layer_yaml = "".join(
-        f"  - name: {l['name']}\n    paths: {[p for p in l['paths']]}".replace(
-            "'", '"') + "\n" for l in layers)
+        f"  - name: {layer['name']}\n    paths: {[p for p in layer['paths']]}".replace(
+            "'", '"') + "\n" for layer in layers)
     with open(arch_path, "w", encoding="utf-8") as f:
         f.write(ARCH_TEMPLATE.format(
             layers=("layers:\n" + layer_yaml.rstrip("\n")) if layer_yaml
@@ -210,7 +209,7 @@ def cmd_init(args) -> int:
     if ours:
         print(f"indexed {_write_index(root, adr_rel)} ADR(s) -> {readme}")
     print(f"wrote {config_mod.ARCH_FILE} "
-          f"({len(layers)} layers: {', '.join(l['name'] for l in layers)})")
+          f"({len(layers)} layers: {', '.join(layer['name'] for layer in layers)})")
     print(f"sample ADR: {os.path.relpath(sample, root)}"
           + ("" if created else " (already there)"))
     if not ours:

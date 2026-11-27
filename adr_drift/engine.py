@@ -252,7 +252,7 @@ def _unknown_target(rule: rules_mod.Rule, layers: list[dict],
     if "*" in to:
         return ""
     head = to.replace("/", ".").strip(".").split(".")[0]
-    names = [l["name"] for l in layers if l.get("name")]
+    names = [layer["name"] for layer in layers if layer.get("name")]
     known = set(names)
     tops: set[str] = set()
     for rel, _layer, imports, _content in entries:

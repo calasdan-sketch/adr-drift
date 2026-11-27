@@ -402,7 +402,7 @@ class TestTheIndexShowsThem(unittest.TestCase):
         code, out, err = index(root)
         self.assertEqual(code, 0, err)
         text = read(readme(root)).decode("utf-8")
-        return [l for l in text.splitlines() if l.startswith("| 0")]
+        return [line for line in text.splitlines() if line.startswith("| 0")]
 
     def test_every_style_shows_its_status(self):
         rows = self.rows({

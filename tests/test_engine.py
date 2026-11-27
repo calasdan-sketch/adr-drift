@@ -14,7 +14,7 @@ FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 class TestConfig(unittest.TestCase):
     def test_load_arch_yaml(self):
         layers, rules = c.load_arch_yaml(FIXTURE)
-        self.assertEqual([l["name"] for l in layers],
+        self.assertEqual([layer["name"] for layer in layers],
                          ["handlers", "services", "db"])
         self.assertEqual(len(rules), 1)
         self.assertEqual(rules[0].kind, "forbid-import")
