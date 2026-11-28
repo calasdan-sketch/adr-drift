@@ -13,10 +13,10 @@ import io
 import os
 import unittest
 
+from _support import make_repo, run_main
+
 from adr_drift import cli as cli_mod
 from adr_drift import config as config_mod
-
-from _support import make_repo, run_main
 
 DASH = chr(0x2014)        # what the index shows for "no status"
 POSTGRES = "# 1: Use Postgres\n\n## Status\n\nAccepted\n"

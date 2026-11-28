@@ -171,6 +171,7 @@ class TestPackageUnderSrc(unittest.TestCase):
 
     def test_cli_end_to_end(self):
         import json
+
         from _support import make_repo, run_main
         root = make_repo({
             "arch.yaml": ('layers:\n'

@@ -21,11 +21,10 @@ import posixpath
 import re
 import sys
 
-from . import __version__
+from . import __version__, githelp
 from . import config as config_mod
 from . import diag as diag_mod
 from . import engine as engine_mod
-from . import githelp
 from . import langs as langs_mod
 from . import scanner as scanner_mod
 

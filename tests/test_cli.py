@@ -10,9 +10,9 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 
-from adr_drift import cli as cli_mod
-
 from _support import GitCase, make_repo, run_main
+
+from adr_drift import cli as cli_mod
 
 FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "fixtures", "shop")
@@ -415,6 +415,7 @@ class TestVersion(unittest.TestCase):
 
     def test_pyproject_package_and_cli_agree(self):
         import re
+
         import adr_drift
         with open(os.path.join(REPO_ROOT, "pyproject.toml"),
                   encoding="utf-8") as f:

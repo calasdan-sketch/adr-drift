@@ -10,10 +10,10 @@ files yield no import at all is now reported instead of passing quietly.
 import json
 import unittest
 
+from _support import make_repo, run_main
+
 from adr_drift import langs
 from adr_drift import scanner as s
-
-from _support import make_repo, run_main
 
 
 def mods(path, text):

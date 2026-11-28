@@ -14,9 +14,9 @@ import json
 import unittest
 from unittest import mock
 
-from adr_drift import scanner as s
-
 from _support import make_repo, run_main
+
+from adr_drift import scanner as s
 
 ARCH = ('layers:\n'
         '  - name: a\n    paths: ["a/**"]\n'

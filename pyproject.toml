@@ -28,3 +28,11 @@ Repository = "https://github.com/calasdan-sketch/adr-drift"
 Issues = "https://github.com/calasdan-sketch/adr-drift/issues"
 [project.scripts]
 adr-drift = "adr_drift.cli:main"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+per-file-ignores = { "tests/*" = ["E501"] }

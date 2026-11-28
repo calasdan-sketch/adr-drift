@@ -10,10 +10,10 @@ import json
 import os
 import unittest
 
+from _support import make_repo, run_main
+
 from adr_drift import config as c
 from adr_drift import rules as r
-
-from _support import make_repo, run_main
 
 ARCH_HEAD = ('layers:\n'
              '  - name: a\n    paths: ["a/**"]\n'

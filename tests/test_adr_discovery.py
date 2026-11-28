@@ -10,10 +10,9 @@ import json
 import os
 import unittest
 
-from adr_drift import config as config_mod
+from _support import GitCase, commit_all, init_git, make_repo, run_main, write_files
 
-from _support import (GitCase, commit_all, init_git, make_repo, run_main,
-                      write_files)
+from adr_drift import config as config_mod
 
 ARCH = ('layers:\n  - name: a\n    paths: ["a/**"]\n'
         '  - name: b\n    paths: ["b/**"]\n'

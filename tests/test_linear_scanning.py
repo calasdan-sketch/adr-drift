@@ -19,9 +19,8 @@ import unittest
 
 from adr_drift import config as config_mod
 from adr_drift import diag as diag_mod
-from adr_drift import langs
+from adr_drift import langs, scanner
 from adr_drift import rules as rules_mod
-from adr_drift import scanner
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT = 2.0        # seconds; the quadratic versions needed minutes for 200 KB

@@ -20,8 +20,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from _support import (GitCase, chdir, commit_all, git, init_git, make_repo,
-                      run_main, write_files)
+from _support import GitCase, chdir, commit_all, git, init_git, make_repo, run_main, write_files
 
 ARCH = ('layers:\n'
         '  - name: handlers\n    paths: ["src/handlers/**"]\n'
