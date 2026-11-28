@@ -6,7 +6,7 @@ name = "adr-drift"
 version = "0.1.2"
 description = "Deterministic architecture tests: keep the codebase honest about its own ADRs."
 readme = "README.md"
-authors = [{ name = "Calas Automations Inc.", email = "calasdan-sketch@users.noreply.github.com" }]
+authors = [{ name = "Calas Automations Inc.", email = "office@calasautomations.com" }]
 requires-python = ">=3.10"
 license = { text = "MIT" }
 keywords = ["adr", "architecture", "architecture-tests", "ci", "lint", "layering"]
