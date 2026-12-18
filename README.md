@@ -18,6 +18,7 @@ $ adr-drift check
   src/handlers/api.py
     src/handlers/api.py:1: imports src.db.drivers
       rule: handlers must not import db.drivers (arch.yaml)
+      fix: Remove the import of src.db.drivers at src/handlers/api.py:1, or reach it through a layer that is allowed to use it. If the rule is out of date, change it in arch.yaml instead.
 (exit 1)
 ```
 
