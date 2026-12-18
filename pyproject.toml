@@ -1,24 +1,27 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "adr-drift"
-version = "0.1.2"
+version = "0.2.0"
 description = "Deterministic architecture tests: keep the codebase honest about its own ADRs."
 readme = "README.md"
 authors = [{ name = "Calas Automations Inc.", email = "office@calasautomations.com" }]
 requires-python = ">=3.10"
-license = { text = "MIT" }
-keywords = ["adr", "architecture", "architecture-tests", "ci", "lint", "layering"]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["adr", "architecture", "architecture-decision-records", "linter", "ci", "static-analysis"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Quality Assurance",
 ]
 
@@ -36,3 +39,9 @@ extend-exclude = ["tests/fixtures"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
 per-file-ignores = { "tests/*" = ["E501"] }
+
+[tool.setuptools]
+packages = ["adr_drift"]
+
+[tool.setuptools.package-data]
+adr_drift = ["py.typed"]
